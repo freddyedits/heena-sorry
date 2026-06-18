@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something Special For You 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================
+     GLOBAL RESET & BASE
+     ============================ */
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  :root {
+    --pink-100: #fff0f5;
+    --pink-200: #ffd6e7;
+    --pink-300: #ffb3cc;
+    --pink-400: #ff85aa;
+    --pink-500: #e8607a;
+    --pink-600: #c94060;
+    --cream: #fff8f2;
+    --white: #ffffff;
+    --rose: #ff6b8e;
+    --gold: #d4a0a0;
+    --text-dark: #4a2030;
+    --text-mid: #7a4555;
+    --text-light: #b88090;
+    --glass-bg: rgba(255, 255, 255, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 20px 80px rgba(200, 80, 120, 0.15), 0 4px 24px rgba(200, 80, 120, 0.08);
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: var(--font-body);
+    background: #fff0f5;
+  }
+
+  /* ============================
+     PAGES
+     ============================ */
+  .page {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .page.active {
+    opacity: 1; pointer-events: all;
+  }
+
+  /* ============================
+     ANIMATED BACKGROUND
+     ============================ */
+  .bg-layer {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, #fff0f8 0%, #ffe4ef 25%, #fff5ec 50%, #ffeaf5 75%, #fff0f8 100%);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+  }
+
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Animated blobs */
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: 0.4;
+    animation: blobFloat 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .blob-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #ffb3d4, #ff85aa);
+    top: -100px; left: -100px;
+    animation-delay: 0s;
+  }
+
+  .blob-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, #ffd6c0, #ffb3aa);
+    bottom: -80px; right: -80px;
+    animation-delay: 3s;
+  }
+
+  .blob-3 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #e8d5ff, #d4b0ff);
+    top: 40%; left: 60%;
+    animation-delay: 6s;
+  }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -20px) scale(1.05); }
+    66% { transform: translate(-15px, 15px) scale(0.95); }
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: absolute; pointer-events: none;
+    animation: sparkleFade 3s ease-in-out infinite;
+  }
+
+  .sparkle::before, .sparkle::after {
+    content: '✦';
+    position: absolute;
+    font-size: 12px;
+    color: rgba(232, 96, 122, 0.5);
+  }
+
+  @keyframes sparkleFade {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  /* ============================
+     GLASS CARD
+     ============================ */
+  .glass-card {
+    position: relative; z-index: 10;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 32px;
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.8);
+    padding: 48px 56px 56px;
+    text-align: center;
+    max-width: 480px; width: 90vw;
+    animation: cardEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ============================
+     CAT CHARACTER — SVG-based adorable fluffy white cat
+     ============================ */
+  .cat-wrapper {
+    position: absolute;
+    top: -80px; right: -20px;
+    width: 130px; height: 130px;
+    animation: catFloat 4s ease-in-out infinite;
+    z-index: 20;
+    filter: drop-shadow(0 8px 24px rgba(200, 100, 130, 0.25));
+  }
+
+  .cat-wrapper svg {
+    width: 100%; height: 100%;
+  }
+
+  @keyframes catFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* Eye blinking */
+  .cat-eye-l, .cat-eye-r {
+    animation: blink 4s ease-in-out infinite;
+  }
+
+  .cat-eye-r { animation-delay: 0.08s; }
+
+  @keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.05); }
+  }
+
+  /* Ear wiggle */
+  .cat-ear-l { animation: earWiggleL 6s ease-in-out infinite; transform-origin: bottom center; }
+  .cat-ear-r { animation: earWiggleR 6s ease-in-out infinite; transform-origin: bottom center; }
+
+  @keyframes earWiggleL {
+    0%, 80%, 100% { transform: rotate(0deg); }
+    85% { transform: rotate(-8deg); }
+    90% { transform: rotate(4deg); }
+    95% { transform: rotate(-4deg); }
+  }
+
+  @keyframes earWiggleR {
+    0%, 82%, 100% { transform: rotate(0deg); }
+    87% { transform: rotate(8deg); }
+    92% { transform: rotate(-4deg); }
+    97% { transform: rotate(4deg); }
+  }
+
+  /* Tail sway */
+  .cat-tail {
+    animation: tailSway 3s ease-in-out infinite;
+    transform-origin: top left;
+  }
+
+  @keyframes tailSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(20deg); }
+  }
+
+  /* Eye sparkle */
+  .cat-sparkle {
+    animation: eyeSparkle 2s ease-in-out infinite;
+  }
+
+  @keyframes eyeSparkle {
+    0%, 100% { opacity: 0; r: 1; }
+    50% { opacity: 1; r: 2; }
+  }
+
+  /* Glow aura */
+  .cat-glow {
+    animation: catGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes catGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+
+  /* ============================
+     PAGE 1 CONTENT
+     ============================ */
+  .page-1-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(52px, 10vw, 72px);
+    font-weight: 600;
+    color: var(--pink-500);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 20px rgba(232, 96, 122, 0.3);
+  }
+
+  .page-1-sub {
+    font-family: var(--font-script);
+    font-size: clamp(20px, 4vw, 26px);
+    color: var(--text-mid);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .page-1-question {
+    font-family: var(--font-script);
+    font-size: clamp(16px, 3.5vw, 20px);
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  /* ============================
+     BUTTONS
+     ============================ */
+  .btn-row {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn {
+    position: relative; overflow: hidden;
+    font-family: var(--font-script);
+    font-size: 20px;
+    font-weight: 700;
+    padding: 14px 36px;
+    border: none; cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    outline: none;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #ff6b8e 0%, #e8607a 50%, #d44070 100%);
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(232, 96, 122, 0.4), 0 2px 8px rgba(232, 96, 122, 0.2);
+  }
+
+  .btn-yes:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 16px 48px rgba(232, 96, 122, 0.55), 0 4px 16px rgba(232, 96, 122, 0.3);
+    background: linear-gradient(135deg, #ff85aa 0%, #ff6b8e 50%, #e8607a 100%);
+  }
+
+  .btn-yes:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  .btn-no {
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--text-mid);
+    box-shadow: 0 4px 20px rgba(200, 80, 120, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 1.5px solid rgba(232, 96, 122, 0.2);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-no:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 32px rgba(200, 80, 120, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(232, 96, 122, 0.35);
+  }
+
+  .btn-no:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  /* Ripple effect */
+  .ripple {
+    position: absolute; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0); animation: rippleAnim 0.6s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  /* ============================
+     FLOATING HEARTS (global)
+     ============================ */
+  .floating-hearts-container {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute; bottom: -60px;
+    font-size: 18px; opacity: 0;
+    animation: heartRise linear infinite;
+  }
+
+  @keyframes heartRise {
+    0% { transform: translateY(0) scale(0.8) rotate(-10deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-110vh) scale(1.1) rotate(10deg); opacity: 0; }
+  }
+
+  /* ============================
+     NO POPUP
+     ============================ */
+  .popup-overlay {
+    position: fixed; inset: 0;
+    background: rgba(200, 80, 120, 0.18);
+    backdrop-filter: blur(16px);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .popup-overlay.show {
+    opacity: 1; pointer-events: all;
+  }
+
+  .popup-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 28px;
+    box-shadow: 0 30px 100px rgba(200, 80, 120, 0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+    padding: 44px 48px 48px;
+    max-width: 420px; width: 88vw;
+    text-align: center;
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+
+  .popup-overlay.show .popup-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .popup-sad-cat { margin-bottom: 16px; }
+
+  .popup-message {
+    font-family: var(--font-script);
+    font-size: clamp(16px, 3.5vw, 20px);
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .popup-message-random {
+    font-family: var(--font-script);
+    font-size: 18px;
+    color: var(--pink-500);
+    min-height: 28px;
+    margin-bottom: 20px;
+    transition: opacity 0.3s ease;
+    font-weight: 600;
+  }
+
+  .popup-btn-row {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .popup-btn-yes {
+    font-family: var(--font-script);
+    font-size: 17px; font-weight: 700;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #ff6b8e, #e8607a);
+    color: #fff; border: none; cursor: pointer;
+    border-radius: 50px;
+    box-shadow: 0 6px 24px rgba(232, 96, 122, 0.4);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .popup-btn-yes:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 36px rgba(232, 96, 122, 0.55);
+  }
+
+  .popup-btn-think {
+    font-family: var(--font-script);
+    font-size: 16px; font-weight: 700;
+    padding: 12px 24px;
+    background: rgba(255,255,255,0.8);
+    color: var(--text-mid); border: 1.5px solid rgba(232, 96, 122, 0.25);
+    cursor: pointer; border-radius: 50px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .popup-btn-think:hover {
+    transform: translateY(-3px) scale(1.04);
+    background: rgba(255,255,255,0.95);
+    border-color: rgba(232, 96, 122, 0.4);
+  }
+
+  /* ============================
+     PAGE 2 — SURPRISE
+     ============================ */
+  #page-2 {
+    overflow-y: auto; overflow-x: hidden;
+    align-items: flex-start;
+  }
+
+  .page-2-inner {
+    position: relative; z-index: 10;
+    width: 100%; min-height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 20px 80px;
+  }
+
+  /* Floating romantic words */
+  .word-float {
+    position: fixed;
+    font-family: var(--font-script);
+    color: rgba(220, 80, 120, 0.12);
+    pointer-events: none; z-index: 1;
+    animation: wordFall linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes wordFall {
+    0% { transform: translateY(-60px) rotate(var(--rot)) translateX(0px); opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(var(--rot)) translateX(var(--drift)); opacity: 0; }
+  }
+
+  /* Surprise main card */
+  .surprise-card {
+    background: rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 36px;
+    box-shadow: 0 32px 100px rgba(200, 80, 120, 0.18), 0 8px 32px rgba(200, 80, 120, 0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+    padding: 56px 60px 64px;
+    max-width: 640px; width: 92vw;
+    text-align: center;
+    position: relative;
+    animation: cardEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .surprise-header {
+    font-family: var(--font-heading);
+    font-size: clamp(14px, 3vw, 18px);
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    margin-bottom: 12px;
+  }
+
+  .surprise-title {
+    font-family: var(--font-script);
+    font-size: clamp(28px, 6vw, 44px);
+    color: var(--pink-500);
+    margin-bottom: 32px;
+    line-height: 1.2;
+    text-shadow: 0 2px 16px rgba(232, 96, 122, 0.25);
+  }
+
+  /* Divider */
+  .divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 96, 122, 0.4), transparent);
+    margin: 0 auto 32px;
+  }
+
+  /* Typewriter area */
+  .typewriter-box {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(232, 96, 122, 0.12);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 32px;
+    min-height: 120px;
+    text-align: left;
+    position: relative;
+    box-shadow: inset 0 2px 12px rgba(200, 80, 120, 0.06);
+  }
+
+  .typewriter-text {
+    font-family: var(--font-script);
+    font-size: clamp(17px, 3vw, 21px);
+    color: var(--text-dark);
+    line-height: 1.85;
+    white-space: pre-wrap;
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    width: 2px; height: 1.1em;
+    background: var(--pink-500);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: cursorBlink 0.75s step-end infinite;
+  }
+
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Love button */
+  .love-btn {
+    font-family: var(--font-script);
+    font-size: 22px; font-weight: 700;
+    padding: 18px 48px;
+    background: linear-gradient(135deg, #ff6b8e 0%, #e8607a 50%, #c94060 100%);
+    color: #fff; border: none; cursor: pointer;
+    border-radius: 50px;
+    box-shadow: 0 12px 48px rgba(232, 96, 122, 0.5), 0 4px 16px rgba(232, 96, 122, 0.3);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; overflow: hidden;
+    opacity: 0;
+    animation: none;
+    letter-spacing: 0.5px;
+  }
+
+  .love-btn.visible {
+    animation: loveBtnAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes loveBtnAppear {
+    from { opacity: 0; transform: translateY(20px) scale(0.85); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .love-btn:hover {
+    transform: translateY(-5px) scale(1.06);
+    box-shadow: 0 20px 64px rgba(232, 96, 122, 0.65), 0 6px 24px rgba(232, 96, 122, 0.4);
+    background: linear-gradient(135deg, #ff85aa 0%, #ff6b8e 50%, #e8607a 100%);
+  }
+
+  .love-btn:active { transform: translateY(-1px) scale(0.98); }
+
+  /* Heart explosion */
+  .heart-burst {
+    position: fixed; pointer-events: none; z-index: 200;
+  }
+
+  .burst-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: burstFly 1.2s ease-out both;
+  }
+
+  @keyframes burstFly {
+    0% { transform: translate(0,0) scale(0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--bx), var(--by)) scale(1.5) rotate(var(--br)); opacity: 0; }
+  }
+
+  /* Happy cat on page 2 */
+  .cat-page2 {
+    margin-bottom: 20px;
+    animation: catFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 6px 20px rgba(200, 100, 130, 0.3));
+  }
+
+  /* After-message cat */
+  .after-cat {
+    margin-top: 24px;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .after-cat.show { opacity: 1; }
+
+  /* ============================
+     RESPONSIVE
+     ============================ */
+  @media (max-width: 600px) {
+    .glass-card { padding: 36px 28px 44px; }
+    .cat-wrapper { width: 100px; height: 100px; top: -60px; right: -10px; }
+    .surprise-card { padding: 40px 28px 48px; }
+    .typewriter-box { padding: 24px 22px; }
+  }
+
+  /* ============================
+     REDUCED MOTION
+     ============================ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ===== GLOBAL FLOATING HEARTS ===== -->
+<div class="floating-hearts-container" id="heartsContainer"></div>
+
+<!-- ===== PAGE 1 ===== -->
+<div class="page active" id="page-1">
+  <!-- Background -->
+  <div class="bg-layer"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Glass Card -->
+  <div class="glass-card">
+
+    <!-- Cute fluffy white cat (SVG drawn inline) -->
+    <div class="cat-wrapper">
+      <svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glow aura -->
+        <circle class="cat-glow" cx="65" cy="75" r="48" fill="url(#glowGrad)" />
+
+        <!-- Fluffy body -->
+        <ellipse cx="65" cy="88" rx="38" ry="32" fill="#fff" />
+        <!-- Body fur texture -->
+        <ellipse cx="65" cy="88" rx="38" ry="32" fill="url(#furGrad)" opacity="0.3"/>
+
+        <!-- Fluffy cheeks -->
+        <ellipse cx="40" cy="84" rx="16" ry="12" fill="#fef0f5" opacity="0.8"/>
+        <ellipse cx="90" cy="84" rx="16" ry="12" fill="#fef0f5" opacity="0.8"/>
+
+        <!-- Ear left -->
+        <g class="cat-ear-l">
+          <polygon points="28,55 42,30 55,58" fill="#fff" />
+          <polygon points="33,53 43,36 52,56" fill="#ffc0d0" opacity="0.6"/>
+        </g>
+
+        <!-- Ear right -->
+        <g class="cat-ear-r">
+          <polygon points="102,55 88,30 75,58" fill="#fff"/>
+          <polygon points="97,53 87,36 78,56" fill="#ffc0d0" opacity="0.6"/>
+        </g>
+
+        <!-- Head -->
+        <circle cx="65" cy="65" r="32" fill="#fff"/>
+        <circle cx="65" cy="65" r="32" fill="url(#headFur)" opacity="0.2"/>
+
+        <!-- Eye left -->
+        <g class="cat-eye-l" style="transform-origin: 51px 63px">
+          <ellipse cx="51" cy="63" rx="7" ry="8" fill="#2a1030"/>
+          <circle cx="53.5" cy="60.5" r="2.5" fill="#fff" opacity="0.9"/>
+          <!-- Sparkle -->
+          <circle class="cat-sparkle" cx="56" cy="59" r="1.5" fill="#ff9ec0"/>
+        </g>
+
+        <!-- Eye right -->
+        <g class="cat-eye-r" style="transform-origin: 79px 63px">
+          <ellipse cx="79" cy="63" rx="7" ry="8" fill="#2a1030"/>
+          <circle cx="81.5" cy="60.5" r="2.5" fill="#fff" opacity="0.9"/>
+          <circle class="cat-sparkle" cx="84" cy="59" r="1.5" fill="#ff9ec0"/>
+        </g>
+
+        <!-- Nose -->
+        <path d="M62 72 L65 75 L68 72 Q65 70 62 72Z" fill="#ff9ec0"/>
+
+        <!-- Mouth smile -->
+        <path d="M60 76 Q65 80 70 76" stroke="#ffb0c8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Whiskers left -->
+        <line x1="30" y1="70" x2="55" y2="73" stroke="#e0d0d8" stroke-width="1" opacity="0.7"/>
+        <line x1="30" y1="75" x2="55" y2="75" stroke="#e0d0d8" stroke-width="1" opacity="0.7"/>
+
+        <!-- Whiskers right -->
+        <line x1="100" y1="70" x2="75" y2="73" stroke="#e0d0d8" stroke-width="1" opacity="0.7"/>
+        <line x1="100" y1="75" x2="75" y2="75" stroke="#e0d0d8" stroke-width="1" opacity="0.7"/>
+
+        <!-- Tail -->
+        <path class="cat-tail" d="M88 110 Q110 105 115 90 Q118 80 108 78" stroke="#e8d0d8" stroke-width="10" fill="none" stroke-linecap="round" />
+        <path class="cat-tail" d="M88 110 Q110 105 115 90 Q118 80 108 78" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.8"/>
+
+        <!-- Paws -->
+        <ellipse cx="50" cy="114" rx="13" ry="8" fill="#fff"/>
+        <ellipse cx="80" cy="114" rx="13" ry="8" fill="#fff"/>
+        <ellipse cx="50" cy="114" rx="13" ry="8" fill="#ffeef5" opacity="0.5"/>
+        <ellipse cx="80" cy="114" rx="13" ry="8" fill="#ffeef5" opacity="0.5"/>
+
+        <!-- Tiny heart above head -->
+        <text x="62" y="24" font-size="13" fill="#ff6b8e" opacity="0.8" text-anchor="middle">💕</text>
+
+        <defs>
+          <radialGradient id="glowGrad" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#ffb0cc" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#ff6b8e" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="100%" stop-color="#ffd0e0"/>
+          </linearGradient>
+          <linearGradient id="headFur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff8fc"/>
+            <stop offset="100%" stop-color="#ffe0ee"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Text content -->
+    <div class="page-1-heading">HEY!! 🌸</div>
+    <div class="page-1-sub">I made something for you ❤️</div>
+    <div class="page-1-question">Do you want to see it?</div>
+
+    <div class="btn-row">
+      <button class="btn btn-yes" onclick="handleYes(event)">❤️ YES</button>
+      <button class="btn btn-no" onclick="handleNo(event)">🙈 NO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NO POPUP ===== -->
+<div class="popup-overlay" id="noPopup">
+  <div class="popup-card">
+    <!-- Sad cat -->
+    <div class="popup-sad-cat">
+      <svg width="90" height="90" viewBox="0 0 130 130" fill="none">
+        <!-- Glow -->
+        <circle cx="65" cy="75" r="48" fill="url(#glowGrad2)" opacity="0.4"/>
+        <!-- Body -->
+        <ellipse cx="65" cy="90" rx="36" ry="30" fill="#fff"/>
+        <!-- Head -->
+        <circle cx="65" cy="65" r="30" fill="#fff"/>
+        <!-- Droopy ears -->
+        <path d="M35 58 Q28 35 42 28 Q50 55 40 60Z" fill="#fff"/>
+        <path d="M95 58 Q102 35 88 28 Q80 55 90 60Z" fill="#fff"/>
+        <path d="M36 57 Q30 38 42 32 Q48 54 40 58Z" fill="#ffc0d0" opacity="0.5"/>
+        <path d="M94 57 Q100 38 88 32 Q82 54 90 58Z" fill="#ffc0d0" opacity="0.5"/>
+        <!-- Sad eyes (downward curve) -->
+        <path d="M44 62 Q51 56 58 62" stroke="#2a1030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M72 62 Q79 56 86 62" stroke="#2a1030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Tear drops -->
+        <ellipse cx="46" cy="68" rx="2.5" ry="4" fill="#a0d0ff" opacity="0.7"/>
+        <ellipse cx="84" cy="68" rx="2.5" ry="4" fill="#a0d0ff" opacity="0.7"/>
+        <!-- Nose -->
+        <path d="M62 73 L65 76 L68 73 Q65 71 62 73Z" fill="#ff9ec0"/>
+        <!-- Sad mouth -->
+        <path d="M60 79 Q65 76 70 79" stroke="#ffb0c8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Paws / Arms up -->
+        <ellipse cx="50" cy="112" rx="12" ry="7" fill="#fff"/>
+        <ellipse cx="80" cy="112" rx="12" ry="7" fill="#fff"/>
+        <!-- Whiskers -->
+        <line x1="28" y1="70" x2="54" y2="73" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <line x1="28" y1="76" x2="54" y2="75" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <line x1="102" y1="70" x2="76" y2="73" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <line x1="102" y1="76" x2="76" y2="75" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <defs>
+          <radialGradient id="glowGrad2" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#ffb0cc" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#ff6b8e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="popup-message">
+      Aree meri jaan... 🥺❤️<br>
+      Itni jaldi No mat bolo na...<br>
+      Bas ek baar YES pe tap kar do, please. 💖<br>
+      Maine sirf tumhare liye kuch special banaya hai. 🌹✨
+    </div>
+
+    <div class="popup-message-random" id="randomMsg"></div>
+
+    <div class="popup-btn-row">
+      <button class="popup-btn-yes" onclick="handleYes(event)">❤️ YES, MERI JAAN</button>
+      <button class="popup-btn-think" onclick="handleThink(event)">🥺 Thoda Aur Sochti Hu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 2 — SURPRISE ===== -->
+<div class="page" id="page-2">
+  <!-- Background -->
+  <div class="bg-layer"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Floating romantic words (injected by JS) -->
+  <div id="floatingWords"></div>
+
+  <div class="page-2-inner">
+    <!-- Happy cat -->
+    <div class="cat-page2">
+      <svg width="110" height="110" viewBox="0 0 130 130" fill="none">
+        <circle cx="65" cy="75" r="48" fill="url(#p2glow)" opacity="0.5"/>
+        <ellipse cx="65" cy="90" rx="38" ry="30" fill="#fff"/>
+        <ellipse cx="40" cy="86" rx="15" ry="11" fill="#fef0f5" opacity="0.8"/>
+        <ellipse cx="90" cy="86" rx="15" ry="11" fill="#fef0f5" opacity="0.8"/>
+        <!-- Perky ears -->
+        <polygon points="28,52 42,26 56,56" fill="#fff"/>
+        <polygon points="102,52 88,26 74,56" fill="#fff"/>
+        <polygon points="33,50 43,32 53,54" fill="#ffc0d0" opacity="0.5"/>
+        <polygon points="97,50 87,32 77,54" fill="#ffc0d0" opacity="0.5"/>
+        <circle cx="65" cy="65" r="32" fill="#fff"/>
+        <!-- Happy crescent eyes -->
+        <path d="M44 65 Q51 57 58 65" stroke="#2a1030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M72 65 Q79 57 86 65" stroke="#2a1030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Rosy cheeks -->
+        <ellipse cx="46" cy="70" rx="6" ry="4" fill="#ffb0c0" opacity="0.45"/>
+        <ellipse cx="84" cy="70" rx="6" ry="4" fill="#ffb0c0" opacity="0.45"/>
+        <!-- Nose & smile -->
+        <path d="M62 73 L65 76 L68 73 Q65 71 62 73Z" fill="#ff9ec0"/>
+        <path d="M58 78 Q65 84 72 78" stroke="#ff85a8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <line x1="28" y1="71" x2="54" y2="73" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <line x1="28" y1="77" x2="54" y2="75" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <line x1="102" y1="71" x2="76" y2="73" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <line x1="102" y1="77" x2="76" y2="75" stroke="#e0d0d8" stroke-width="1" opacity="0.6"/>
+        <!-- Paws -->
+        <ellipse cx="50" cy="113" rx="12" ry="7" fill="#fff"/>
+        <ellipse cx="80" cy="113" rx="12" ry="7" fill="#fff"/>
+        <!-- Floating hearts around -->
+        <text x="12" y="38" font-size="11" fill="#ff6b8e" opacity="0.7">💕</text>
+        <text x="102" y="35" font-size="11" fill="#ff6b8e" opacity="0.7">💖</text>
+        <text x="62" y="18" font-size="10" fill="#ff6b8e" opacity="0.6">✨</text>
+        <defs>
+          <radialGradient id="p2glow" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#ffb0cc" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#ff6b8e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Surprise card -->
+    <div class="surprise-card">
+      <div class="surprise-header">✦ A Special Message ✦</div>
+      <div class="surprise-title">Sirf Tumhare Liye 💌</div>
+      <div class="divider"></div>
+
+      <!-- Typewriter message box -->
+      <div class="typewriter-box">
+        <div class="typewriter-text" id="typewriterText"></div><span class="typewriter-cursor" id="twCursor"></span>
+      </div>
+
+      <!-- After-message happy cat -->
+      <div class="after-cat" id="afterCat">
+        <span style="font-size:32px">😻</span>
+        <div style="font-family: var(--font-script); font-size:15px; color: var(--text-light); margin-top:4px;">
+          Meri favourite person 💕
+        </div>
+      </div>
+
+      <!-- Love Forever button -->
+      <button class="love-btn" id="loveBtn" onclick="handleLoveClick(event)">
+        💖 I Love You Forever ❤️
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================
+// CONFIGURATION
+// ============================
+const MESSAGE = `Sun na baby, pehle to gussa chhod de jaan. Main bhula nahi tha baby cake ka. Main bas call cut karke bhai ka cake hi order karne wala tha. Bas isi beech mein yeh sab ho gaya. Babu maaf kar de please, Shoona. Maine kal ke liye kuch special banaya hai jaan. Please aaj maaf kar de jaan. Kal dekhna tu please babu. Abhi OTP bata dena Zomato ki aur Blinkit ki. Baby, I love you so much. Meri sabse special baby hi tu hai jaan. Face pe smile le aa, le aa na please. Le aa smile, meri kasam le aa smile. 😭😭🙏🏻🙏🏻`;
+
+const RANDOM_MSGS = [
+  "Please na Babudii... 🥺❤️",
+  "Bas ek tap aur... 💕",
+  "Itna bhi kya gussa... 😿",
+  "Meri favourite person ho tum. 🌸",
+  "Ek chance to banta hai na? ❤️",
+  "Pretty Please... 🥹",
+  "Sirf ek YES... ❤️",
+  "Main wait kar raha hu... 🥹",
+  "Bas ek baar dekh lo... 💖"
+];
+
+const FLOAT_WORDS = [
+  "Babudii 💕", "Maaf Kr De ❤️", "Oye Baccha 🥺",
+  "I Love You ❤️", "Jaanu", "Shoona", "Hayaat",
+  "Sukoon", "Baby", "Heenu ❤️"
+];
+
+const HEART_EMOJIS = ["❤️","💕","💖","💗","💓","💝","🌸","✨","💞"];
+
+// ============================
+// FLOATING HEARTS (page 1)
+// ============================
+function createFloatingHeart() {
+  const c = document.getElementById('heartsContainer');
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = HEART_EMOJIS[Math.floor(Math.random() * 5)];
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (12 + Math.random() * 16) + 'px';
+  const dur = 6 + Math.random() * 8;
+  h.style.animationDuration = dur + 's';
+  h.style.animationDelay = (Math.random() * -dur) + 's';
+  c.appendChild(h);
+  setTimeout(() => h.remove(), (dur + 2) * 1000);
+}
+
+setInterval(createFloatingHeart, 600);
+// Seed some immediately
+for (let i = 0; i < 8; i++) setTimeout(createFloatingHeart, i * 200);
+
+// ============================
+// SPARKLES
+// ============================
+function spawnSparkles(container, n = 8) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    container.appendChild(s);
+  }
+}
+
+spawnSparkles(document.getElementById('page-1'));
+spawnSparkles(document.getElementById('page-2'), 14);
+
+// ============================
+// RIPPLE EFFECT
+// ============================
+document.querySelectorAll('.btn, .popup-btn-yes, .popup-btn-think, .love-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = this.getBoundingClientRect();
+    const sz = Math.max(rect.width, rect.height);
+    r.style.width = r.style.height = sz + 'px';
+    r.style.left = (e.clientX - rect.left - sz / 2) + 'px';
+    r.style.top = (e.clientY - rect.top - sz / 2) + 'px';
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 700);
+  });
+});
+
+// ============================
+// PAGE NAVIGATION
+// ============================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+    if (p.id === 'page-2') p.style.overflowY = 'hidden';
+  });
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  if (id === 'page-2') {
+    setTimeout(() => target.style.overflowY = 'auto', 500);
+    startPage2();
+  }
+}
+
+// ============================
+// YES HANDLER
+// ============================
+function handleYes(e) {
+  closePopup();
+  showPage('page-2');
+}
+
+// ============================
+// NO HANDLER
+// ============================
+function handleNo(e) {
+  document.getElementById('noPopup').classList.add('show');
+}
+
+function closePopup() {
+  document.getElementById('noPopup').classList.remove('show');
+}
+
+document.getElementById('noPopup').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+// ============================
+// THODA AUR SOCHTI HU
+// ============================
+let lastMsgIdx = -1;
+function handleThink(e) {
+  let idx;
+  do { idx = Math.floor(Math.random() * RANDOM_MSGS.length); } while (idx === lastMsgIdx);
+  lastMsgIdx = idx;
+  const el = document.getElementById('randomMsg');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = RANDOM_MSGS[idx];
+    el.style.opacity = '1';
+  }, 180);
+}
+
+// ============================
+// FLOATING ROMANTIC WORDS (page 2)
+// ============================
+function createFloatingWords() {
+  const container = document.getElementById('floatingWords');
+  FLOAT_WORDS.forEach((word, i) => {
+    for (let j = 0; j < 3; j++) {
+      const el = document.createElement('div');
+      el.className = 'word-float';
+      const size = 14 + Math.random() * 20;
+      const rot = (Math.random() - 0.5) * 30;
+      const drift = (Math.random() - 0.5) * 80;
+      const dur = 12 + Math.random() * 14;
+      el.textContent = word;
+      el.style.fontSize = size + 'px';
+      el.style.left = (Math.random() * 110 - 5) + 'vw';
+      el.style.setProperty('--rot', rot + 'deg');
+      el.style.setProperty('--drift', drift + 'px');
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = (-Math.random() * dur) + 's';
+      container.appendChild(el);
+    }
+  });
+}
+
+// ============================
+// TYPEWRITER EFFECT
+// ============================
+let twRunning = false;
+
+function startTypewriter() {
+  if (twRunning) return;
+  twRunning = true;
+  const el = document.getElementById('typewriterText');
+  const cursor = document.getElementById('twCursor');
+  el.textContent = '';
+  cursor.style.display = 'inline-block';
+
+  let i = 0;
+  // Variable speed for emotional feel
+  function type() {
+    if (i < MESSAGE.length) {
+      el.textContent += MESSAGE[i];
+      i++;
+      // Slow down on punctuation for dramatic effect
+      const ch = MESSAGE[i - 1];
+      let delay = 35;
+      if (['.', '!', '?'].includes(ch)) delay = 500;
+      else if ([','].includes(ch)) delay = 250;
+      else if (ch === ' ') delay = 30;
+      setTimeout(type, delay);
+    } else {
+      // Done typing
+      setTimeout(onTypingComplete, 400);
+    }
+  }
+  type();
+}
+
+function onTypingComplete() {
+  document.getElementById('twCursor').style.display = 'none';
+
+  // Show after-cat
+  const afterCat = document.getElementById('afterCat');
+  afterCat.classList.add('show');
+
+  // Show love button
+  const loveBtn = document.getElementById('loveBtn');
+  loveBtn.style.opacity = '1';
+  loveBtn.classList.add('visible');
+
+  // Burst of hearts
+  for (let i = 0; i < 12; i++) {
+    setTimeout(createFloatingHeart, i * 120);
+  }
+}
+
+// ============================
+// PAGE 2 INIT
+// ============================
+function startPage2() {
+  createFloatingWords();
+  setTimeout(startTypewriter, 800);
+}
+
+// ============================
+// LOVE BUTTON
+// ============================
+function handleLoveClick(e) {
+  // Heart explosion
+  const burst = document.createElement('div');
+  burst.className = 'heart-burst';
+  burst.style.left = e.clientX + 'px';
+  burst.style.top = e.clientY + 'px';
+  document.body.appendChild(burst);
+
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement('div');
+    h.className = 'burst-heart';
+    h.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+    const angle = (i / 14) * 360;
+    const dist = 60 + Math.random() * 80;
+    const rad = angle * Math.PI / 180;
+    h.style.setProperty('--bx', (Math.cos(rad) * dist) + 'px');
+    h.style.setProperty('--by', (Math.sin(rad) * dist) + 'px');
+    h.style.setProperty('--br', (Math.random() * 180 - 90) + 'deg');
+    h.style.animationDelay = (Math.random() * 0.2) + 's';
+    burst.appendChild(h);
+  }
+
+  setTimeout(() => burst.remove(), 2000);
+
+  // Extra hearts from container
+  for (let i = 0; i < 6; i++) setTimeout(createFloatingHeart, i * 100);
+}
+
+// ============================
+// CUSTOM JS SECTION
+// This section is intentionally left for additional custom logic.
+// Add your custom JavaScript below this comment.
+// ============================
+
+// (custom logic here)
+
+</script>
+</body>
+</html>
